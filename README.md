@@ -1,4 +1,4 @@
-# Mental_Health__Bot'
+# Mental_Health_Bot
 
 ## Step 1 Creating a conda environment after opening the repo
  ```bash
