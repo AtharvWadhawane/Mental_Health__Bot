@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare - Mental Health Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mindcare.css') }}">
+</head>
+<body>
+    <div class="landing-page" id="landing">
+        <div class="landing-content">
+            <h1>Welcome to MindCare</h1>
+            <p class="description">Your personal mental health assistant, always here to listen and support you.</p>
+            
+            <div class="option-buttons">
+                <button id="startChat" class="option-button">
+                    <div class="option-icon">💬</div>
+                    <div class="option-text">
+                        <h3>Chat with Assistant</h3>
+                        <p>Discuss your mental health concerns</p>
+                    </div>
+                </button>
+                
+                <button id="startImageDetection" class="option-button">
+                    <div class="option-icon">🧠</div>
+                    <div class="option-text">
+                        <h3>MRI Scan Analysis</h3>
+                        <p>Upload a brain scan for assessment</p>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Interface -->
+    <div class="main-container" id="chatContainer" style="display: none;">
+        <div class="mode-toggle">
+            <button id="chatToggle" class="toggle-button active">Chat Assistant</button>
+            <button id="imageToggle" class="toggle-button">MRI Analysis</button>
+        </div>
+        
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="header-content">
+                    <img src="{{ url_for('static', filename='images/bot-avatar.png.jpg') }}" alt="MindCare Bot" class="bot-avatar">
+                    <div class="header-text">
+                        <h2>MindCare Assistant</h2>
+                        <p>Always here to help</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages will be added here dynamically -->
+            </div>
+            
+            <div class="chat-input">
+                <div class="input-container">
+                    <input type="text" id="messageInput" placeholder="Type your message here...">
+                    <button id="sendButton" class="send-button">
+                        <img src="{{ url_for('static', filename='images/send-icon.svg') }}" alt="Send">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Detection Interface -->
+    <div class="main-container" id="imageDetectionContainer" style="display: none;">
+        <div class="mode-toggle">
+            <button id="chatToggle2" class="toggle-button">Chat Assistant</button>
+            <button id="imageToggle2" class="toggle-button active">MRI Analysis</button>
+        </div>
+        
+        <div class="image-detection-container">
+            <div class="image-detection-header">
+                <h2>MRI Scan Analysis</h2>
+                <p>Upload a brain scan to receive an automated assessment</p>
+            </div>
+            
+            <div id="uploadSection" class="upload-section">
+                <div class="upload-area" id="dropArea">
+                    <div class="upload-icon">📤</div>
+                    <p>Drag & Drop MRI Scan Here</p>
+                    <p class="upload-or">OR</p>
+                    <label for="mriInput" class="upload-button">Upload MRI Scan</label>
+                    <input type="file" id="mriInput" accept="image/*" hidden>
+                </div>
+            </div>
+            
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="result-container">
+                    <div class="result-image-container">
+                        <img id="uploadedImage" src="/placeholder.svg" alt="Uploaded MRI Scan" class="result-image">
+                    </div>
+                    
+                    <div class="diagnosis-container">
+                        <div class="diagnosis-header">
+                            <h3 id="diagnosisTitle">Diagnosis</h3>
+                        </div>
+                        
+                        <div class="diagnosis-details">
+                            <div class="diagnosis-item">
+                                <div class="diagnosis-icon">🧠</div>
+                                <div class="diagnosis-text">
+                                    <h4>Diagnosis:</h4>
+                                    <p id="diagnosisResult">Analyzing...</p>
+                                </div>
+                            </div>
+                            
+                            <div class="diagnosis-item">
+                                <div class="diagnosis-icon">📄</div>
+                                <div class="diagnosis-text">
+                                    <h4>Description:</h4>
+                                    <p id="diagnosisDescription">Analyzing...</p>
+                                </div>
+                            </div>
+                            
+                            <div class="diagnosis-item">
+                                <div class="diagnosis-icon">🩺</div>
+                                <div class="diagnosis-text">
+                                    <h4>Recommendation:</h4>
+                                    <p id="diagnosisRecommendation">Analyzing...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="analyzeAnother" class="analyze-another-button">Analyze Another Scan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/mindcare.js') }}"></script>
+</body>
+</html>
+

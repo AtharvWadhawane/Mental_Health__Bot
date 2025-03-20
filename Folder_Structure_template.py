@@ -12,7 +12,9 @@ list_of_files = [
     ".env",
     "setup.py",
     "app.py",
+    "store_index.py"
     "research/trainls.ipynb"
+
 ]
 
 for filepath in list_of_files :
