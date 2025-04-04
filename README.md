@@ -19,7 +19,7 @@ The Image Prediction model has used a custom CNN model with four classes provide
 
 ## Architectural Diagram
 
-![alt text](image.png)
+![Architecture image](<Architecture diagram-1.png>)
 
 
 ## To run the project follow these steps:
