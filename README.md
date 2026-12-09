@@ -3,9 +3,9 @@
 ## Team ID: 2
 
 ## Team Members:
-Amey Raseakr (23BCE8587)
-Atharv Sudhir Wadhawane (23BCE8820) 
-Raj Singh (23BCE7108)
+Amey Raseakr 
+Atharv S. Wadhawane 
+Raj Singh 
 
 ## Project Discription
 We Team 2 have worked on a project for helping out and indentifying mental health issues. The project is mainly divide into two major parts :
